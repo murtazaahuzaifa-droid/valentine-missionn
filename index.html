@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Valentine Mission 💖</title>
+
+<style>
+  :root{
+    --bg1:#0b0b10;
+    --bg2:#140016;
+    --pink:#ff4da6;
+    --pink2:#ff77c8;
+    --red:#ff2b4f;
+    --card:rgba(18, 18, 24, 0.72);
+    --stroke:rgba(255,255,255,0.10);
+    --text:#f7f1f7;
+    --muted:rgba(247,241,247,0.75);
+    --shadow:0 24px 70px rgba(0,0,0,0.55);
+    --radius:22px;
+  }
+
+  *{ box-sizing:border-box; }
+  html, body{ height:100%; }
+  body{
+    margin:0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 18px;
+    background:
+      radial-gradient(900px 500px at 20% 20%, rgba(255,77,166,0.18), transparent 55%),
+      radial-gradient(800px 520px at 80% 30%, rgba(255,43,79,0.16), transparent 58%),
+      radial-gradient(700px 520px at 50% 90%, rgba(255,119,200,0.14), transparent 55%),
+      linear-gradient(135deg, var(--bg1), var(--bg2));
+    overflow:hidden;
+  }
+
+  /* background floating hearts (very light) */
+  .bg-heart{
+    position:absolute;
+    left: var(--x);
+    top: 110%;
+    font-size: var(--s);
+    opacity: 0.08;
+    animation: floatUp var(--d) linear infinite;
+    user-select:none;
+    pointer-events:none;
+    transform: translate3d(0,0,0);
+  }
+  @keyframes floatUp{
+    from { transform: translate3d(0,0,0) rotate(0deg); }
+    to   { transform: translate3d(0,-140vh,0) rotate(18deg); }
+  }
+
+  .wrap{
+    width:min(520px, 100%);
+    position:relative;
+    z-index:2;
+  }
+
+  .card{
+    background: var(--card);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .top{
+    display:flex;
+    gap:14px;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom: 14px;
+  }
+
+  .brand{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:4px;
+  }
+
+  .title{
+    font-size: 22px;
+    letter-spacing: 0.2px;
+    margin:0;
+  }
+
+  .subtitle{
+    margin:0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .badge{
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,77,166,0.28);
+    background: rgba(255,77,166,0.10);
+    font-size: 12px;
+    color: rgba(255,255,255,0.92);
+    white-space:nowrap;
+  }
+
+  .progress{ margin: 10px 0 18px; }
+  .bar{
+    height: 10px;
+    width:100%;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    overflow:hidden;
+    border: 1px solid rgba(255,255,255,0.10);
+  }
+  .fill{
+    height:100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--pink), var(--red));
+    box-shadow: 0 0 22px rgba(255,77,166,0.25);
+    transition: width 420ms ease;
+    width: 0%;
+  }
+  .ptext{
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+    display:flex;
+    justify-content:space-between;
+  }
+
+  .panel{
+    margin-top: 14px;
+    padding: 16px;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.10);
+    background: rgba(0,0,0,0.20);
+  }
+
+  .question{
+    margin:0 0 10px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .hint{
+    margin:0 0 14px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .row{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+    position:relative;
+    padding: 12px 6px 4px;
+    min-height: 74px;
+  }
+
+  .btn{
+    border:none;
+    cursor:pointer;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-weight: 650;
+    letter-spacing: 0.2px;
+    transition: transform 120ms ease, box-shadow 200ms ease, background 200ms ease;
+    user-select:none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .btn:active{ transform: translateY(1px) scale(0.99); }
+
+  .btn-yes{
+    color:white;
+    background: linear-gradient(135deg, var(--pink), var(--red));
+    box-shadow: 0 12px 28px rgba(255,43,79,0.22);
+  }
+
+  .btn-no{
+    color: rgba(255,255,255,0.90);
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.16);
+    position: absolute;
+    left: 60%;
+    top: 6px;
+  }
+
+  .input{
+    width:100%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,77,166,0.35);
+    background: rgba(0,0,0,0.25);
+    color: var(--text);
+    font-size: 16px;
+    outline:none;
+  }
+  .input::placeholder{ color: rgba(247,241,247,0.45); }
+  .input:focus{
+    border-color: rgba(255,77,166,0.55);
+    box-shadow: 0 0 0 5px rgba(255,77,166,0.12);
+  }
+
+  .opts{
+    display:grid;
+    gap:10px;
+    margin-top: 10px;
+  }
+  .opt{
+    width:100%;
+    text-align:left;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: var(--text);
+    padding: 12px 14px;
+    border-radius: 14px;
+    cursor:pointer;
+    transition: transform 120ms ease, background 200ms ease;
+  }
+  .opt:active{ transform: scale(0.99); }
+  .opt:hover{ background: rgba(255,255,255,0.14); }
+
+  .msg{
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,119,200,0.95);
+    min-height: 18px;
+  }
+
+  /* Smooth, lightweight confetti */
+  .confetti-layer{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index: 9999;
+    overflow:hidden;
+  }
+  .confetti{
+    position:absolute;
+    top:-20px;
+    left:0;
+    will-change: transform, opacity;
+    transform: translate3d(var(--x), -20px, 0) rotate(0deg);
+    font-size: var(--s);
+    opacity: 0.95;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .bg-heart{ animation:none; }
+  }
+
+  @media (max-width: 420px){
+    .card{ padding: 18px; }
+    .title{ font-size: 20px; }
+    .question{ font-size: 15px; }
+    .btn{ width: 100%; max-width: 280px; }
+    .btn-no{ left: 58%; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Background hearts -->
+<div class="bg-heart" style="--x:10%;--s:20px;--d:10s;">💗</div>
+<div class="bg-heart" style="--x:30%;--s:18px;--d:12s;">💗</div>
+<div class="bg-heart" style="--x:55%;--s:22px;--d:11s;">💗</div>
+<div class="bg-heart" style="--x:78%;--s:19px;--d:13s;">💗</div>
+<div class="bg-heart" style="--x:90%;--s:21px;--d:14s;">💗</div>
+
+<div class="wrap">
+  <div class="card" id="app"></div>
+</div>
+
+<script>
+  // Tiny haptic vibration helper (mobile)
+  function vibe(pattern=10){
+    try{
+      if (navigator.vibrate) navigator.vibrate(pattern);
+    }catch(e){}
+  }
+
+  function setProgress(p){
+    const fill = document.querySelector(".fill");
+    if(fill) fill.style.width = p + "%";
+    const pct = document.querySelector("#pct");
+    if(pct) pct.textContent = p + "%";
+  }
+
+  function render(shell){
+    document.getElementById("app").innerHTML = shell;
+  }
+
+  // SUPER FAST "NO" button escape (desktop + mobile)
+  function makeNoRun(btnId, containerId){
+    const btn = document.getElementById(btnId);
+    const box = document.getElementById(containerId);
+    if(!btn || !box) return;
+
+    box.style.position = "relative";
+    btn.style.position = "absolute";
+
+    const jump = () => {
+      const bw = btn.offsetWidth;
+      const bh = btn.offsetHeight;
+      const cw = box.clientWidth;
+      const ch = box.clientHeight;
+
+      const maxX = Math.max(0, cw - bw);
+      const maxY = Math.max(0, ch - bh);
+
+      btn.style.left = (Math.random() * maxX) + "px";
+      btn.style.top  = (Math.random() * maxY) + "px";
+
+      vibe(10);
+    };
+
+    btn.addEventListener("pointerenter", jump);
+    btn.addEventListener("pointerdown", (e)=>{ e.preventDefault(); jump(); });
+    btn.addEventListener("touchstart", (e)=>{ e.preventDefault(); jump(); }, {passive:false});
+
+    jump();
+  }
+
+  function layout(title, badge, progress, content){
+    return `
+      <div class="top">
+        <div class="brand">
+          <h1 class="title">${title}</h1>
+          <p class="subtitle">Nisreen &nbsp;•&nbsp; Murtaza</p>
+        </div>
+        <div class="badge">${badge}</div>
+      </div>
+
+      <div class="progress">
+        <div class="bar"><div class="fill" style="width:${progress}%"></div></div>
+        <div class="ptext">
+          <span>Mission progress</span>
+          <span id="pct">${progress}%</span>
+        </div>
+      </div>
+
+      <div class="panel">${content}</div>
+    `;
+  }
+
+  // SMOOTH confetti animation (JS-driven, no heavy CSS animation)
+  function launchConfetti(){
+    const old = document.querySelector(".confetti-layer");
+    if(old) old.remove();
+
+    const layer = document.createElement("div");
+    layer.className = "confetti-layer";
+    document.body.appendChild(layer);
+
+    const emojis = ["💖","💗","💞","💕","🎉","🎊","💘"];
+    const count = 40; // reduced for performance
+    const pieces = [];
+
+    for(let i=0;i<count;i++){
+      const el = document.createElement("div");
+      el.className = "confetti";
+      el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      const startX = Math.random() * window.innerWidth;
+      const speedY = 2.0 + Math.random() * 2.8;     // fall speed
+      const drift = (Math.random() * 1.8 - 0.9);    // sideways drift
+      const rot = (Math.random() * 6 - 3);          // rotation speed
+      const size = 16 + Math.random() * 14;
+
+      el.style.setProperty("--x", startX + "px");
+      el.style.setProperty("--s", size + "px");
+      el.style.fontSize = size + "px";
+
+      layer.appendChild(el);
+
+      pieces.push({
+        el,
+        x: startX,
+        y: -20 - Math.random()*200,
+        vy: speedY,
+        vx: drift,
+        r: Math.random() * 360,
+        vr: rot
+      });
+    }
+
+    const tEnd = performance.now() + 2600; // ~2.6s burst
+    function tick(){
+      const now = performance.now();
+      for(const p of pieces){
+        p.y += p.vy * 6.2;
+        p.x += p.vx * 2.4;
+        p.r += p.vr * 6.5;
+        p.el.style.transform = `translate3d(${p.x}px, ${p.y}px, 0) rotate(${p.r}deg)`;
+        if (now > tEnd - 800){
+          p.el.style.opacity = String(Math.max(0, (tEnd - now)/800));
+        }
+      }
+      if(now < tEnd){
+        requestAnimationFrame(tick);
+      } else {
+        layer.remove();
+      }
+    }
+    requestAnimationFrame(tick);
+
+    vibe([30,40,30]);
+  }
+
+  function step1(){
+    render(layout(
+      "Valentine Mission 💖",
+      "LEVEL 1",
+      0,
+      `
+        <p class="question">Will you be my Valentine this year?</p>
+        <p class="hint">Try clicking “No” 😌</p>
+
+        <div class="row" id="box1">
+          <button class="btn btn-yes" onclick="step2()">YES ❤️</button>
+          <button class="btn btn-no" id="no1">NO 🙄</button>
+        </div>
+      `
+    ));
+    setProgress(0);
+    makeNoRun("no1","box1");
+  }
+
+  function step2(){
+    render(layout(
+      "Memory Check 💭",
+      "LEVEL 2",
+      40,
+      `
+        <p class="question">Where was our official first date?</p>
+        <input class="input" id="q1" placeholder="Type your answer..." autocomplete="off" />
+        <div style="margin-top:12px;">
+          <button class="btn btn-yes" style="width:100%;max-width:280px;" onclick="checkQ1()">Continue</button>
+        </div>
+        <div class="msg" id="msg"></div>
+      `
+    ));
+    setProgress(40);
+    document.getElementById("q1")?.focus?.();
+  }
+
+  function checkQ1(){
+    const v = (document.getElementById("q1").value || "").trim().toLowerCase();
+    if(v.includes("giovanni")){
+      step2b();
+    } else {
+      document.getElementById("msg").textContent = "Hmm… not quite 😏 (use your memory)";
+      vibe(20);
+    }
+  }
+
+  function step2b(){
+    render(layout(
+      "Important Question 🍽️",
+      "LEVEL 2",
+      55,
+      `
+        <p class="question">What’s my favorite food?</p>
+        <div class="opts">
+          <button class="opt" onclick="wrongFood()">Kebabs</button>
+          <button class="opt" onclick="correctFood()">Nisreen</button>
+          <button class="opt" onclick="wrongFood()">Hummus</button>
+        </div>
+        <div class="msg" id="msg"></div>
+      `
+    ));
+    setProgress(55);
+  }
+
+  function wrongFood(){
+    document.getElementById("msg").textContent = "Wrong 😌 Think emotionally, not logically.";
+    vibe(18);
+  }
+  function correctFood(){
+    step2c();
+  }
+
+  function step2c(){
+    render(layout(
+      "One Serious Question 💍",
+      "LEVEL 2",
+      70,
+      `
+        <p class="question">Will you always wear the ring I gave you?</p>
+        <p class="hint">Choose wisely 😌</p>
+
+        <div class="row" id="box2">
+          <button class="btn btn-yes" onclick="step2d()">YES ❤️</button>
+          <button class="btn btn-no" id="no2">NO 🙄</button>
+        </div>
+      `
+    ));
+    setProgress(70);
+    makeNoRun("no2","box2");
+  }
+
+  function step2d(){
+    render(layout(
+      "Final Memory 💕",
+      "LEVEL 2",
+      85,
+      `
+        <p class="question">Our anniversary date?</p>
+        <input class="input" id="date" placeholder="Enter date..." autocomplete="off" />
+        <div style="margin-top:12px;">
+          <button class="btn btn-yes" style="width:100%;max-width:280px;" onclick="checkDate()">Verify</button>
+        </div>
+        <div class="msg" id="msg"></div>
+      `
+    ));
+    setProgress(85);
+    document.getElementById("date")?.focus?.();
+  }
+
+  function checkDate(){
+    const d = (document.getElementById("date").value || "").trim();
+    if(d === "22/05/2022" || d === "22-05-2022"){
+      step3();
+    } else {
+      document.getElementById("msg").textContent = "Memory mismatch detected 😏";
+      vibe(22);
+    }
+  }
+
+  function step3(){
+    render(layout(
+      "Last Step 💖",
+      "LEVEL 3",
+      95,
+      `
+        <p class="question">Type this:</p>
+        <p class="hint"><i>I choose Murtaza as my Valentine</i></p>
+        <input class="input" id="text" placeholder="Type here..." autocomplete="off" />
+        <div style="margin-top:12px;">
+          <button class="btn btn-yes" style="width:100%;max-width:280px;" onclick="checkText()">Submit</button>
+        </div>
+        <div class="msg" id="msg"></div>
+      `
+    ));
+    setProgress(95);
+    document.getElementById("text")?.focus?.();
+  }
+
+  function checkText(){
+    const t = (document.getElementById("text").value || "").trim().toLowerCase();
+    if(t === "i choose murtaza as my valentine"){
+      finalWin();
+    } else {
+      document.getElementById("msg").textContent = "Almost… just type the same sentence 😌";
+      vibe(18);
+    }
+  }
+
+  function finalWin(){
+    render(layout(
+      "Valentine Confirmed ❤️",
+      "LEVEL 4",
+      100,
+      `
+        <p class="question" style="font-size:18px;margin-bottom:6px;">
+          Nisreen & Murtaza
+        </p>
+        <p class="hint" style="font-size:14px;line-height:1.6;">
+          4 years, countless memories,<br>
+          and lots and lots of loveee<br>
+          with a bit of kalesh from your side 😌
+        </p>
+
+        <div style="margin-top:14px;">
+          <button class="btn btn-yes" style="width:100%;max-width:280px;" onclick="step1()">Play Again 💞</button>
+        </div>
+      `
+    ));
+    setProgress(100);
+    launchConfetti();
+  }
+
+  step1();
+</script>
+
+</body>
+</html>
